@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Prediction Model Evaluation{% endblock %}
+
+{% block content %}
+
+<h1 class="text-3xl font-semibold mb-6">
+Prediction Model Evaluation
+</h1>
+
+<div class="mt-4">
+    <a href="{{ url_for('index') }}"
+       class="inline-block px-4 py-2 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 hover:bg-indigo-500/30 transition">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<div class="mt-6 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-6">
+
+    {% if r2 is not none %}
+
+    <h2 class="text-xl font-semibold text-indigo-300 mb-4">
+        Model Accuracy
+    </h2>
+
+    <p class="text-4xl font-bold text-indigo-300">
+        R² Score: {{ r2 }}
+    </p>
+
+    {% else %}
+
+    <p class="text-slate-400">
+        Not enough data to evaluate the model.
+    </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

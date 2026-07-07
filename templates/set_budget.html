@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6">
+
+<h2 class="text-xl font-semibold mb-4">Set Monthly Budget</h2>
+
+<form method="post">
+
+<label class="block mb-2 text-sm text-slate-300">
+Monthly Budget
+</label>
+
+<input type="number"
+       name="budget"
+       step="0.01"
+       value="{{ user.monthly_budget }}"
+       class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2">
+
+<button class="mt-4 w-full rounded-xl bg-brand/20 text-brand px-4 py-2 border border-brand/30">
+Save Budget
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}OCR Evaluation{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-semibold mb-6">OCR System Evaluation</h1>
+<div class="mt-4">
+    <a href="{{ url_for('index') }}"
+       class="inline-block px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition">
+        ← Back to Dashboard
+    </a>
+</div>
+
+{% if results %}
+<div class="rounded-2xl border border-purple-500/30 bg-purple-500/10 p-6">
+
+  <h2 class="text-xl font-semibold text-purple-300 mb-4">
+    Evaluation Summary
+  </h2>
+
+  <p>Total Test Receipts: {{ results.total_receipts }}</p>
+  <p>Total Fields Compared: {{ results.total_fields }}</p>
+
+  <p class="text-4xl font-bold text-purple-300 mt-6">
+    Overall OCR Accuracy: {{ results.overall_accuracy }}%
+  </p>
+
+</div>
+{% else %}
+<p>No evaluation data found.</p>
+{% endif %}
+
+{% endblock %}

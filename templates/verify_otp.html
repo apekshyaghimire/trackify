@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-center items-center min-h-[70vh]">
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+
+    <h2 class="text-2xl text-center mb-6">Enter OTP</h2>
+    <p class="text-sm text-slate-400 text-center mb-4">
+  OTP expires in 5 minutes.
+</p>
+
+    <form method="POST" class="space-y-4">
+      <input type="text" name="otp" placeholder="Enter 6-digit code"
+        class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100" required>
+
+      <button type="submit"
+        class="w-full rounded-xl bg-brand/20 text-brand px-4 py-2 border border-brand/30">
+        Verify
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

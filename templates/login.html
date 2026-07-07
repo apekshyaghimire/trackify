@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[70vh]">
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+
+    <h2 class="text-2xl font-semibold text-center mb-6">Login</h2>
+    <form method="POST" class="space-y-4" id="loginForm">
+
+  <!-- Email -->
+  <div>
+    <input type="text" name="email" id="email"
+      placeholder="Email"
+      class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100"
+      required>
+    <!-- <p id="emailError" class="text-rose-400 text-xs mt-1 hidden"></p> -->
+  </div>
+
+  <!-- Password -->
+  <div>
+    <input type="password" name="password" id="password"
+      placeholder="Password"
+      class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100"
+      required>
+    <!-- <p id="passwordError" class="text-rose-400 text-xs mt-1 hidden"></p> -->
+  </div>
+
+  <button type="submit"
+    class="w-full rounded-xl bg-brand/20 hover:bg-brand/30 text-brand px-4 py-2 border border-brand/30">
+    Login
+  </button>
+</form>
+
+    <!-- <form method="POST" class="space-y-4">
+
+       Email -->
+      <!-- <input type="email" name="email" placeholder="Email"
+        class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100 focus:ring-2 focus:ring-brand"
+        required> -->
+
+      <!-- Password -->
+      <!-- <input type="password" name="password" placeholder="Password"
+        class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100 focus:ring-2 focus:ring-brand"
+        required> -->
+
+      <!-- Forgot Password --> 
+      <div class="text-right">
+        <a href="{{ url_for('forgot_password') }}"
+           class="text-sm text-brand hover:underline">
+          Forgot password?
+        </a>
+      </div>
+
+      <!-- Login Button -->
+      <!-- <button type="submit"
+        class="w-full rounded-xl bg-brand/20 hover:bg-brand/30 text-brand px-4 py-2 border border-brand/30 transition">
+        Login
+      </button>
+
+    </form> --> 
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <div class="flex-grow border-t border-slate-700"></div>
+      <span class="mx-3 text-xs text-slate-400">OR</span>
+      <div class="flex-grow border-t border-slate-700"></div>
+    </div>
+
+    <!-- Google Login -->
+    <a href="{{ url_for('google_login') }}"
+       class="block text-center rounded-xl bg-white text-black px-4 py-2 font-medium hover:bg-gray-200 transition">
+      Continue with Google
+    </a>
+
+    <!-- Signup -->
+    <p class="text-center text-sm text-slate-400 mt-4">
+      Not registered?
+      <a href="{{ url_for('register') }}" class="text-brand hover:underline">
+        Signup now
+      </a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

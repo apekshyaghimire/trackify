@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Signup{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[70vh]">
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+
+    <h2 class="text-2xl font-semibold text-center mb-6">Signup</h2>
+    <form method="POST" class="space-y-4" id="registerForm">
+
+  <!-- Email -->
+  <div>
+    <input type="text" name="email" id="regEmail"
+      placeholder="Email"
+      class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100"
+      required>
+       <p id="regEmailError" class="text-rose-400 text-xs mt-1 hidden"></p>
+    <!-- <p class="text-xs text-slate-400 mt-1">
+      Must contain a number before @ and end with @gmail.com
+    </p> -->
+    <p id="regEmailError" class="text-rose-400 text-xs mt-1 hidden"></p>
+  </div>
+
+  <!-- Password -->
+  <div>
+    <input type="password" name="password" id="regPassword"
+      placeholder="Create password"
+      class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100"
+      required>
+    <!-- <p class="text-xs text-slate-400 mt-1">
+      Minimum 8 characters, 1 uppercase, 1 number, 1 special character
+    </p> -->
+    <p id="regPasswordError" class="text-rose-400 text-xs mt-1 hidden"></p>
+  </div>
+
+  <!-- Confirm -->
+  <div>
+    <input type="password" name="confirm_password" id="regConfirm"
+      placeholder="Confirm password"
+      class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100"
+      required>
+    <p id="regConfirmError" class="text-rose-400 text-xs mt-1 hidden"></p>
+  </div>
+
+  <button type="submit"
+    class="w-full rounded-xl bg-brand/20 hover:bg-brand/30 text-brand px-4 py-2 border border-brand/30">
+    Signup
+  </button>
+
+</form>
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+
+  const emailError = document.getElementById("regEmailError");
+  const passwordError = document.getElementById("regPasswordError");
+  const confirmError = document.getElementById("regConfirmError");
+
+  let valid = true;
+
+  emailError.classList.add("hidden");
+  passwordError.classList.add("hidden");
+  confirmError.classList.add("hidden");
+
+  // Email rule
+  const emailRegex = /^[a-zA-Z]*\d+[a-zA-Z0-9]*@gmail\.com$/;
+  if (!emailRegex.test(email)) {
+    emailError.textContent = "Email must contain a number before @ and end with @gmail.com";
+    emailError.classList.remove("hidden");
+    valid = false;
+  }
+
+  // Password rule
+  const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+  if (!passwordRegex.test(password)) {
+    passwordError.textContent = "Password must have 1 uppercase, 1 number, 1 special character and be 8+ characters.";
+    passwordError.classList.remove("hidden");
+    valid = false;
+  }
+
+  // Confirm rule
+  if (password !== confirm) {
+    confirmError.textContent = "Passwords do not match.";
+    confirmError.classList.remove("hidden");
+    valid = false;
+  }
+
+  if (!valid) {
+    e.preventDefault();
+  }
+});
+</script>
+<!-- <script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+
+  const emailError = document.getElementById("regEmailError");
+  const passwordError = document.getElementById("regPasswordError");
+  const confirmError = document.getElementById("regConfirmError");
+
+  let valid = true;
+
+  emailError.classList.add("hidden");
+  passwordError.classList.add("hidden");
+  confirmError.classList.add("hidden");
+
+  const emailRegex = /^[a-zA-Z]*\d+[a-zA-Z0-9]*@gmail\.com$/;
+  if (!emailRegex.test(email)) {
+    emailError.textContent = "Email must contain number before @ and end with @gmail.com";
+    emailError.classList.remove("hidden");
+    valid = false;
+  }
+
+  const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+  if (!passwordRegex.test(password)) {
+    passwordError.textContent = "Password must contain uppercase, number and special character.";
+    passwordError.classList.remove("hidden");
+    valid = false;
+  }
+
+  if (password !== confirm) {
+    confirmError.textContent = "Passwords do not match.";
+    confirmError.classList.remove("hidden");
+    valid = false;
+  }
+
+  if (!valid) {
+    e.preventDefault();
+  }
+});
+</script> -->
+
+    <!-- <form method="POST" class="space-y-4">
+
+
+      <input type="email" name="email" placeholder="Email"
+        class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100" required>
+
+      <input type="password" name="password" placeholder="Create password"
+        class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100" required>
+
+      <input type="password" name="confirm_password" placeholder="Confirm password"
+        class="w-full rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-slate-100" required>
+
+      <button type="submit"
+        class="w-full rounded-xl bg-brand/20 hover:bg-brand/30 text-brand px-4 py-2 border border-brand/30">
+        Signup
+      </button>
+    </form> -->
+
+    <div class="flex items-center my-6">
+      <div class="flex-grow border-t border-slate-700"></div>
+      <span class="mx-3 text-xs text-slate-400">OR</span>
+      <div class="flex-grow border-t border-slate-700"></div>
+    </div>
+
+    <a href="{{ url_for('google_signup') }}"
+       class="block text-center rounded-xl bg-white text-black px-4 py-2 font-medium hover:bg-gray-200">
+      Continue with Google
+    </a>
+
+    <p class="text-center text-sm text-slate-400 mt-4">
+      Already have an account?
+      <a href="{{ url_for('login') }}" class="text-brand hover:underline">
+        Login
+      </a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}
